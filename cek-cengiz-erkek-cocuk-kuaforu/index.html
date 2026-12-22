@@ -349,9 +349,6 @@ footer a:hover { color: var(--on-red); text-decoration: underline; text-underlin
 .photo-box img { max-height: 80vh; width: auto; margin: 0 auto; border-radius: 2px; }
 .photo-box figcaption { color: #fff; text-align: center; font: italic 400 1.1rem var(--serif-text); margin-top: 12px; }
 .photo-close { position: fixed; top: 14px; inset-inline-end: 14px; width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.5); color: #fff; font-size: 1.6rem; line-height: 1; border-radius: 2px; cursor: pointer; }
-.bildirim { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 70; width: min(460px, 100% - 32px); background: var(--ink); color: #fff; padding: 18px 20px; font-size: .9rem; transition: all .35s; }
-.bildirim.acik { opacity: 1; transform: translate(-50%, 0); }
-.bildirim pre { white-space: pre-wrap; font-family: inherit; background: rgba(255,255,255,.08); padding: 12px; margin: 10px 0 0; }
 
 @media (min-width: 1000px) {
   .hero { background: var(--red); align-items: center; }
@@ -556,7 +553,7 @@ footer a:hover { color: var(--on-red); text-decoration: underline; text-underlin
           <h2 id="resTitle">Sıra beklemeyin</h2>
           <p class="res-lead">Gün ve saati yazın, size dönelim.</p>
         </div>
-        <form id="form">
+        <form id="form" method="dialog">
           <label class="tam">Konu<select name="tur"><option>Saç kesimi</option><option>Çocuk tıraşı (Cek Kids)</option><option>Saç bakımı</option><option>Cilt bakımı</option></select></label>
           <label>Tarih<input name="tarih" type="date" required></label>
           
@@ -564,6 +561,7 @@ footer a:hover { color: var(--on-red); text-decoration: underline; text-underlin
           <label>Telefon<input name="tel" type="tel" required autocomplete="tel" placeholder="05xx xxx xx xx"></label>
           <label class="tam">Notunuz<textarea name="not" rows="2"></textarea></label>
           <button class="btn red" type="submit">WhatsApp’tan randevu iste</button>
+          <p class="res-not" id="demo-not" role="status" hidden>Bu bir tanıtım demosudur; form gönderim yapmaz. Randevu veya sipariş için işletmeyle doğrudan iletişime geçin.</p>
           <p class="res-not">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
         </form>
       </div>
@@ -575,7 +573,6 @@ footer a:hover { color: var(--on-red); text-decoration: underline; text-underlin
   <button class="photo-close" type="button" aria-label="Kapat">×</button>
   <figure style="margin:0"><img id="photoImg" alt=""><figcaption id="photoCap"></figcaption></figure>
 </dialog>
-<div class="bildirim" id="bildirim" role="status"></div>
 
 <footer>
   <div class="wrap foot-grid">
@@ -744,16 +741,10 @@ footer a:hover { color: var(--on-red); text-decoration: underline; text-underlin
   var form = document.getElementById('form');
   if (form) {
     if (form.tarih) form.tarih.min = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
-    var bildirim = document.getElementById('bildirim');
+    // Tanıtım demosu: form hiçbir yere gönderim yapmaz, yalnızca uyarı gösterir
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var t = form.tarih && form.tarih.value ? new Date(form.tarih.value + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long', timeZone: 'UTC' }) : '';
-      var mesaj = ['Merhaba, ' + form.tur.value + ' için yazıyorum.', [t, form.kisi && form.kisi.value ? form.kisi.value + ' kişi' : ''].filter(Boolean).join(' · '), form.ad.value + ' · ' + form.tel.value, form.not.value ? 'Not: ' + form.not.value : ''].filter(Boolean).join('\n');
-      bildirim.innerHTML = '<b>Örnek: bu talep işletmenin WhatsApp hattına şu mesajla düşer</b><pre></pre>';
-      bildirim.querySelector('pre').textContent = mesaj;
-      bildirim.classList.add('acik');
-      clearTimeout(window.__b);
-      window.__b = setTimeout(function () { bildirim.classList.remove('acik'); }, 7000);
+      document.getElementById('demo-not').hidden = false;
     });
   }
 })();

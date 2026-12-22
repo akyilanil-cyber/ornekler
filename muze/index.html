@@ -195,11 +195,6 @@
   .alt-cubuk a.ana { background: var(--tugla); color: #fff; }
   @media (max-width: 900px) { .alt-cubuk { display: grid; } }
 
-  /* Bildirim */
-  .bildirim { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 70; width: min(460px, 100% - 32px); background: var(--murekkep); color: #fff; border-radius: 16px; padding: 18px 20px; font-size: 14px; box-shadow: var(--golge); transition: all .35s; }
-  .bildirim.acik { opacity: 1; transform: translate(-50%, 0); }
-  .bildirim pre { white-space: pre-wrap; font-family: inherit; background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 13px; color: #EDE3D3; }
-
   .belir { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
   .belir.gorundu { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .belir { opacity: 1; transform: none; transition: none; } }
@@ -377,7 +372,7 @@
         <div><small>Instagram</small><a href="https://www.instagram.com/muzecafeambarli/" target="_blank" rel="noopener">@muzecafeambarli</a></div>
       </div>
     </div>
-    <form id="form" class="belir">
+    <form id="form" class="belir" method="dialog">
       <h3>Fiyat talebi</h3>
       <label class="tam">Organizasyon
         <select name="tur" required>
@@ -390,6 +385,7 @@
       <label>Telefon<input name="tel" type="tel" required placeholder="05xx xxx xx xx"></label>
       <label class="tam">Notunuz<textarea name="not" rows="3" placeholder="Süsleme rengi, menü tercihi, bütçe…"></textarea></label>
       <button class="dugme tugla" type="submit"><svg><use href="#wp"/></svg>WhatsApp'tan fiyat iste</button>
+      <p class="kucuk-not" id="demo-not" role="status" hidden>Bu bir tanıtım demosudur; form gönderim yapmaz. Randevu veya sipariş için işletmeyle doğrudan iletişime geçin.</p>
       <p class="kucuk-not">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
     </form>
   </div>
@@ -411,8 +407,6 @@
   <a href="https://www.google.com/maps/dir/?api=1&destination=M%C3%BCze+Cafe+Ambarl%C4%B1" target="_blank" rel="noopener"><svg><use href="#konum"/></svg>Yol tarifi</a>
   <a class="ana" href="#teklif"><svg><use href="#wp"/></svg>Fiyat al</a>
 </nav>
-
-<div class="bildirim" id="bildirim" role="status"></div>
 
 <script>
   // Menü kaydırınca gölgelensin
@@ -444,17 +438,10 @@
     form.tur.value = a.dataset.tur;
   }));
 
-  // Taslakta talep gönderilmez, işletmeye nasıl düşeceği gösterilir
-  const bildirim = document.getElementById('bildirim');
+  // Tanıtım demosu: form hiçbir yere gönderim yapmaz, yalnızca uyarı gösterir
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const t = form.tarih.value ? new Date(form.tarih.value + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'UTC' }) : '';
-    const mesaj = `Merhaba, ${form.tur.value} için fiyat almak istiyorum.\n${t} · ${form.kisi.value} kişi\n${form.ad.value} · ${form.tel.value}${form.not.value ? '\nNot: ' + form.not.value : ''}`;
-    bildirim.innerHTML = '<b>Taslak: bu talep işletmenin WhatsApp hattına şu mesajla düşer</b><pre></pre>';
-    bildirim.querySelector('pre').textContent = mesaj;
-    bildirim.classList.add('acik');
-    clearTimeout(window.__b);
-    window.__b = setTimeout(() => bildirim.classList.remove('acik'), 7000);
+    document.getElementById('demo-not').hidden = false;
   });
 </script>
 <script>

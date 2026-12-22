@@ -159,6 +159,7 @@
   input, select, textarea { font: inherit; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--murekkep); border: 1.5px solid var(--cizgi); border-radius: 12px; padding: 12px 14px; background: var(--krem); }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--altin); }
   form .dugme { grid-column: 1 / -1; justify-content: center; padding: 16px; font-size: 15px; }
+  form .demo-not { grid-column: 1 / -1; font-size: 12.5px; color: var(--soluk); text-align: center; }
   @media (max-width: 860px) { .ozel .ikili { grid-template-columns: 1fr; } .ozel-foto { aspect-ratio: 16 / 11; object-position: center 82%; } form { grid-template-columns: 1fr; } }
 
   /* Yorumlar */
@@ -189,11 +190,6 @@
   .alt-cubuk a svg { width: 20px; height: 20px; }
   .alt-cubuk a.ana { background: var(--altin); color: #fff; }
   @media (max-width: 900px) { .alt-cubuk { display: grid; } }
-
-  /* Bildirim */
-  .bildirim { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 70; width: min(460px, 100% - 32px); background: var(--murekkep); color: #fff; border-radius: 16px; padding: 18px 20px; font-size: 14px; box-shadow: var(--golge); transition: all .35s; }
-  .bildirim.acik { opacity: 1; transform: translate(-50%, 0); }
-  .bildirim pre { white-space: pre-wrap; font-family: inherit; background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 13px; color: #EDE3D3; }
 
   .belir { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
   .belir.gorundu { opacity: 1; transform: none; }
@@ -342,13 +338,14 @@
         <button class="tur" type="button" aria-pressed="false">Doğum günü</button>
         <button class="tur" type="button" aria-pressed="false">Yıl dönümü</button>
       </div>
-      <form id="form">
+      <form id="form" method="dialog">
         <label>Ad soyad<input name="ad" required placeholder="Adınız"></label>
         <label>Telefon<input name="tel" type="tel" required placeholder="05xx xxx xx xx"></label>
         <label>Tarih<input name="tarih" type="date" required></label>
         <label>Kişi sayısı<input name="kisi" type="number" min="1" value="4" required></label>
         <label class="tam">Notunuz<textarea name="not" rows="3" placeholder="Sahneye yakın masa, pasta, süsleme…"></textarea></label>
         <button class="dugme altin" type="submit">Talebi gönder</button>
+        <p class="demo-not" id="demo-not" role="status" hidden>Bu bir tanıtım demosudur; form gönderim yapmaz. Randevu veya sipariş için işletmeyle doğrudan iletişime geçin.</p>
       </form>
     </div>
   </div>
@@ -404,8 +401,6 @@
   <a class="ana" href="#ozel"><svg><use href="#takvim"/></svg>Masa ayırt</a>
 </nav>
 
-<div class="bildirim" id="bildirim" role="status"></div>
-
 <script>
   // ===== HAFTALIK PROGRAM: her hafta yeni afişler gelince sadece burayı güncelle =====
   // tarih: tek seferlik program (YYYY-AA-GG). her: haftalık program (0 Pazar, 1 Pazartesi ... 3 Çarşamba, 4 Perşembe ... 6 Cumartesi)
@@ -438,11 +433,9 @@
   document.querySelectorAll('.belir').forEach(el => gozcu.observe(el));
 
   // Organizasyon türü seçimi
-  let tur = 'Masa rezervasyonu';
   document.querySelectorAll('.tur').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.tur').forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', 'true');
-    tur = b.textContent;
   }));
 
   // Tarihler Türkiye saatine göre (YYYY-AA-GG)
@@ -485,17 +478,10 @@
   form.tarih.min = bugun;
   form.tarih.value = bugun;
 
-  // Taslakta talep gönderilmez, işletmeye nasıl düşeceği gösterilir
-  const bildirim = document.getElementById('bildirim');
+  // Tanıtım demosu: form hiçbir yere gönderim yapmaz, yalnızca uyarı gösterir
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const t = new Date(form.tarih.value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
-    const mesaj = `${tur} talebi\n${form.ad.value} · ${form.tel.value}\n${t} · ${form.kisi.value} kişi${form.not.value ? '\nNot: ' + form.not.value : ''}`;
-    bildirim.innerHTML = '<b>Taslak: bu talep işletmenin WhatsApp hattına şu mesajla düşer</b><pre></pre>';
-    bildirim.querySelector('pre').textContent = mesaj;
-    bildirim.classList.add('acik');
-    clearTimeout(window.__b);
-    window.__b = setTimeout(() => bildirim.classList.remove('acik'), 7000);
+    document.getElementById('demo-not').hidden = false;
   });
 </script>
 <script>

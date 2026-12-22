@@ -44,10 +44,8 @@ function closeMedia(){dialog.close();}
 dialog.querySelector('button').addEventListener('click',closeMedia);
 dialog.addEventListener('close',()=>{if(video){video.pause();video.removeAttribute('src');video.load();video.remove();video=null;}});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMedia();}});
-const form=document.getElementById('request-form'),result=document.getElementById('message-result'),prepared=document.getElementById('prepared-message'),status=document.getElementById('copy-status');
-form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const name=form.elements.name.value.trim();if(!name){form.elements.name.setCustomValidity('Lütfen adınızı yazın.');form.elements.name.reportValidity();return;}const note=form.elements.note.value.trim();prepared.value='Merhaba, ben '+name+'. '+form.elements.service.value+' hakkında bilgi ve randevu almak istiyorum.'+(note?' '+note:'')+' Uygun gün ve saatlerinizi öğrenebilir miyim?';form.hidden=true;result.hidden=false;status.textContent='';document.getElementById('copy-message').focus();});
-form.elements.name.addEventListener('input',()=>form.elements.name.setCustomValidity(''));
-document.getElementById('edit-request').addEventListener('click',()=>{result.hidden=true;form.hidden=false;form.elements.name.focus();});
-document.getElementById('copy-message').addEventListener('click',async()=>{try{if(navigator.clipboard&&isSecureContext)await navigator.clipboard.writeText(prepared.value);else{prepared.focus();prepared.select();if(!document.execCommand('copy'))throw Error('copy');}status.textContent='Kopyalandı. Instagram sohbetimize yapıştırabilirsiniz.';}catch{prepared.focus();prepared.select();status.textContent='Mesajı seçtik. Kopyalayıp Instagram sohbetimize yapıştırabilirsiniz.';}});
+// Tanıtım demosu: form hiçbir yere gönderim yapmaz, yalnızca uyarı gösterir
+const form=document.getElementById('request-form');
+form.addEventListener('submit',e=>{e.preventDefault();document.getElementById('demo-not').hidden=false;});
 
 const reviewRail=document.getElementById('review-rail');document.querySelectorAll('[data-review-dir]').forEach(button=>button.addEventListener('click',()=>{const card=reviewRail.querySelector('.google-review');const gap=parseFloat(getComputedStyle(reviewRail).gap)||0;reviewRail.scrollBy({left:Number(button.dataset.reviewDir)*(card.getBoundingClientRect().width+gap),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}));
