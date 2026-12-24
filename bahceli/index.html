@@ -159,6 +159,7 @@
   input, select, textarea { font: inherit; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--murekkep); border: 1.5px solid var(--cizgi); border-radius: 12px; padding: 12px 14px; background: var(--krem); }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--altin); }
   form .dugme { grid-column: 1 / -1; justify-content: center; padding: 16px; font-size: 15px; }
+  form .demo-not { grid-column: 1 / -1; font-size: 12.5px; color: var(--soluk); text-align: center; }
   @media (max-width: 860px) { .ozel .ikili { grid-template-columns: 1fr; } .ozel-foto { aspect-ratio: 16 / 11; object-position: center 82%; } form { grid-template-columns: 1fr; } }
 
   /* Yorumlar */
@@ -189,11 +190,6 @@
   .alt-cubuk a svg { width: 20px; height: 20px; }
   .alt-cubuk a.ana { background: var(--altin); color: #fff; }
   @media (max-width: 900px) { .alt-cubuk { display: grid; } }
-
-  /* Bildirim */
-  .bildirim { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 70; width: min(460px, 100% - 32px); background: var(--murekkep); color: #fff; border-radius: 16px; padding: 18px 20px; font-size: 14px; box-shadow: var(--golge); transition: all .35s; }
-  .bildirim.acik { opacity: 1; transform: translate(-50%, 0); }
-  .bildirim pre { white-space: pre-wrap; font-family: inherit; background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 13px; color: #EDE3D3; }
 
   .belir { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
   .belir.gorundu { opacity: 1; transform: none; }
@@ -342,13 +338,14 @@
         <button class="tur" type="button" aria-pressed="false">Doğum günü</button>
         <button class="tur" type="button" aria-pressed="false">Yıl dönümü</button>
       </div>
-      <form id="form">
+      <form id="form" method="dialog">
         <label>Ad soyad<input name="ad" required placeholder="Adınız"></label>
         <label>Telefon<input name="tel" type="tel" required placeholder="05xx xxx xx xx"></label>
         <label>Tarih<input name="tarih" type="date" required></label>
         <label>Kişi sayısı<input name="kisi" type="number" min="1" value="4" required></label>
         <label class="tam">Notunuz<textarea name="not" rows="3" placeholder="Sahneye yakın masa, pasta, süsleme…"></textarea></label>
         <button class="dugme altin" type="submit">Talebi gönder</button>
+        <p class="demo-not" id="demo-not" role="status" hidden>Bu bir tanıtım demosudur; form gönderim yapmaz. Randevu veya sipariş için işletmeyle doğrudan iletişime geçin.</p>
       </form>
     </div>
   </div>
@@ -360,13 +357,13 @@
     <h2 class="belir">Tekrar gelinecek bir yer</h2>
     <div class="puan belir"><span class="yildiz">★★★★★</span> Google'da 4,3 · 663 yorum</div>
     <div class="yorum-grid yorum-izgara" data-kaydir tabindex="0" aria-label="Google yorumları, yana kaydırın">
-      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Serpme kahvaltıya ekstra olarak menemen söyledik ve çok beğendik. Teras katın manzarası da çok güzeldi. Tekrar gelmeyi düşüneceğim bir mekân.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Gökhan Ş.</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
-      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Mükemmel manzara eşliğinde mükemmel bir yıl sonu kahvaltısı yaptık. Her şey çok lezzetli, hizmet kaliteli ve çalışanlar çok güler yüzlüydü.</p></blockquote><figcaption><span class="harf" aria-hidden="true">S</span><span><strong>Seçil A.</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
-      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>İşletme sahibi ve çalışanlarının yaklaşımı çok içten; hizmeti ve kaliteli sanatçılarıyla tam bir aile mekânı. Özellikle kavurma ve kanadını tatmanızı tavsiye ederim.</p></blockquote><figcaption><span class="harf" aria-hidden="true">L</span><span><strong>Laçin K.</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
-      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Menü, fiyat, çalışanların ilgisi, ortam ve sahne alanlar mükemmel. Canlı müzik için ya da giriş için ayrı ücret yok, ne yiyip içerseniz onu ödüyorsunuz. Harika bir gece geçirdik.</p></blockquote><figcaption><span class="harf" aria-hidden="true">A</span><span><strong>A. E.</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
-      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Kahvaltı standartların üzerinde ve bol. Manzarası güzel, rahat bir mekân. Fiyat performans fena değil.</p></blockquote><figcaption><span class="harf" aria-hidden="true">A</span><span><strong>Ali İ.</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
-      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Dün ilk defa gittik, çok memnun kaldık. Yemekler de mezeler de çok lezzetliydi. İlgi ve alakası için Sinan Bey’e teşekkürler.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Gizem Ö.</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
-      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Teras katta yemeğimizi yedik; manzarasıyla, yemeğiyle, hizmetiyle çok beğendik.</p></blockquote><figcaption><span class="harf" aria-hidden="true">N</span><span><strong>Nazmiye A.</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
+      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Serpme kahvaltıya ekstra olarak menemen söyledik ve çok beğendik. Teras katın manzarası da çok güzeldi. Tekrar gelmeyi düşüneceğim bir mekân.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Google kullanıcısı</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
+      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Mükemmel manzara eşliğinde mükemmel bir yıl sonu kahvaltısı yaptık. Her şey çok lezzetli, hizmet kaliteli ve çalışanlar çok güler yüzlüydü.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Google kullanıcısı</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
+      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>İşletme sahibi ve çalışanlarının yaklaşımı çok içten; hizmeti ve kaliteli sanatçılarıyla tam bir aile mekânı. Özellikle kavurma ve kanadını tatmanızı tavsiye ederim.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Google kullanıcısı</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
+      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Menü, fiyat, çalışanların ilgisi, ortam ve sahne alanlar mükemmel. Canlı müzik için ya da giriş için ayrı ücret yok, ne yiyip içerseniz onu ödüyorsunuz. Harika bir gece geçirdik.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Google kullanıcısı</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
+      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Kahvaltı standartların üzerinde ve bol. Manzarası güzel, rahat bir mekân. Fiyat performans fena değil.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Google kullanıcısı</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
+      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Dün ilk defa gittik, çok memnun kaldık. Yemekler de mezeler de çok lezzetliydi. İlgi ve alakaları için ekibe teşekkürler.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Google kullanıcısı</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
+      <figure class="yorum"><span class="y-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</span><blockquote><p>Teras katta yemeğimizi yedik; manzarasıyla, yemeğiyle, hizmetiyle çok beğendik.</p></blockquote><figcaption><span class="harf" aria-hidden="true">G</span><span><strong>Google kullanıcısı</strong><small><svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Google yorumu</small></span></figcaption></figure>
     </div>
     <div class="yorum-ok"><button type="button" data-yon="-1" aria-label="Önceki yorumlar">&#8249;</button><button type="button" data-yon="1" aria-label="Sonraki yorumlar">&#8250;</button></div>
   </div>
@@ -394,7 +391,7 @@
 <footer>
   <div class="kap">
     <span>© Bahçeli Cafe & Restaurant · Avcılar</span>
-    <span>Örnek tasarım · Hazırlayan: Anıl Akyıl</span>
+    <span>Örnek tasarım · Anıl Akyıl tarafından hazırlanmış bir tanıtım demosudur; işletmenin resmî web sitesi değildir.</span>
   </div>
 </footer>
 
@@ -403,8 +400,6 @@
   <a href="https://www.google.com/maps/dir/?api=1&destination=Bah%C3%A7eli+Cafe+Restaurant+Avc%C4%B1lar" target="_blank" rel="noopener"><svg><use href="#konum"/></svg>Yol tarifi</a>
   <a class="ana" href="#ozel"><svg><use href="#takvim"/></svg>Masa ayırt</a>
 </nav>
-
-<div class="bildirim" id="bildirim" role="status"></div>
 
 <script>
   // ===== HAFTALIK PROGRAM: her hafta yeni afişler gelince sadece burayı güncelle =====
@@ -438,11 +433,9 @@
   document.querySelectorAll('.belir').forEach(el => gozcu.observe(el));
 
   // Organizasyon türü seçimi
-  let tur = 'Masa rezervasyonu';
   document.querySelectorAll('.tur').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.tur').forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', 'true');
-    tur = b.textContent;
   }));
 
   // Tarihler Türkiye saatine göre (YYYY-AA-GG)
@@ -485,17 +478,10 @@
   form.tarih.min = bugun;
   form.tarih.value = bugun;
 
-  // Taslakta talep gönderilmez, işletmeye nasıl düşeceği gösterilir
-  const bildirim = document.getElementById('bildirim');
+  // Tanıtım demosu: form hiçbir yere gönderim yapmaz, yalnızca uyarı gösterir
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const t = new Date(form.tarih.value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
-    const mesaj = `${tur} talebi\n${form.ad.value} · ${form.tel.value}\n${t} · ${form.kisi.value} kişi${form.not.value ? '\nNot: ' + form.not.value : ''}`;
-    bildirim.innerHTML = '<b>Taslak: bu talep işletmenin WhatsApp hattına şu mesajla düşer</b><pre></pre>';
-    bildirim.querySelector('pre').textContent = mesaj;
-    bildirim.classList.add('acik');
-    clearTimeout(window.__b);
-    window.__b = setTimeout(() => bildirim.classList.remove('acik'), 7000);
+    document.getElementById('demo-not').hidden = false;
   });
 </script>
 <script>
